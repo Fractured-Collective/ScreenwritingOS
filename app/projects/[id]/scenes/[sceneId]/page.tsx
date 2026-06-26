@@ -1,5 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
+import Link from 'next/link'
+import { ChevronLeft } from 'lucide-react'
 import { SceneDetailHeader } from '@/components/marquee/scenes/scene-detail-header'
 import { SceneBodyEditor } from '@/components/marquee/scenes/scene-body-editor'
 
@@ -23,6 +25,13 @@ export default async function SceneDetailPage({
 
   return (
     <div className="p-6 max-w-4xl space-y-6">
+      <Link
+        href={`/projects/${projectId}/scenes`}
+        className="inline-flex items-center gap-1 text-xs text-marquee-gold hover:text-marquee-crimson transition-colors -mt-2 mb-0"
+      >
+        <ChevronLeft className="size-3" />
+        Scenes
+      </Link>
       <SceneDetailHeader scene={scene} projectId={projectId} />
       <SceneBodyEditor
         scene={scene}

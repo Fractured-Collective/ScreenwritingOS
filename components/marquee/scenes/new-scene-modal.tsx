@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -14,9 +15,10 @@ import { Plus } from 'lucide-react'
 interface NewSceneModalProps {
   projectId: string
   defaultStatus?: SceneStatus
+  onCreated?: () => void
 }
 
-export function NewSceneModal({ projectId, defaultStatus = 'idea' }: NewSceneModalProps) {
+export function NewSceneModal({ projectId, defaultStatus = 'idea', onCreated }: NewSceneModalProps) {
   const [open, setOpen] = useState(false)
   const [isPending, startTransition] = useTransition()
   const [error, setError] = useState<string | null>(null)
@@ -50,9 +52,33 @@ export function NewSceneModal({ projectId, defaultStatus = 'idea' }: NewSceneMod
       })
 
       if (result.error) { setError(result.error); return }
+
+      const savedTitle = title.trim()
+      const savedId = result.data?.id
+
       setOpen(false)
       reset()
-      if (result.data) router.push(`/projects/${projectId}/scenes/${result.data.id}`)
+      onCreated?.()
+
+      if (savedId) {
+        toast.custom((t) => (
+          <div className="flex items-center gap-3 bg-card border border-border rounded-md px-3 py-2.5 shadow-lg text-foreground">
+            <span className="text-sm flex-1">Created {savedTitle}.</span>
+            <button
+              onClick={() => { toast.dismiss(t); router.push(`/projects/${projectId}/scenes/${savedId}`) }}
+              className="text-xs text-marquee-gold hover:text-marquee-crimson transition-colors whitespace-nowrap font-medium"
+            >
+              Open →
+            </button>
+            <button
+              onClick={() => { toast.dismiss(t); setOpen(true) }}
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
+            >
+              Add another
+            </button>
+          </div>
+        ), { duration: 6000 })
+      }
     })
   }
 

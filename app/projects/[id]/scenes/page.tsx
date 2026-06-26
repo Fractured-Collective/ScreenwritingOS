@@ -16,6 +16,7 @@ export default function ScenesPage() {
   const [view, setView] = useState<'table' | 'kanban'>('table')
   const [scenes, setScenes] = useState<SceneWithCharacters[]>([])
   const [loading, setLoading] = useState(true)
+  const [refreshKey, setRefreshKey] = useState(0)
 
   useEffect(() => {
     const supabase = createClient()
@@ -42,7 +43,7 @@ export default function ScenesPage() {
     }
 
     load()
-  }, [projectId])
+  }, [projectId, refreshKey])
 
   return (
     <div className="p-6 max-w-6xl">
@@ -59,7 +60,7 @@ export default function ScenesPage() {
               </TabsTrigger>
             </TabsList>
           </Tabs>
-          <NewSceneModal projectId={projectId} />
+          <NewSceneModal projectId={projectId} onCreated={() => setRefreshKey(k => k + 1)} />
         </div>
       </div>
 

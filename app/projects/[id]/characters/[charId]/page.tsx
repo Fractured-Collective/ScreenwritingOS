@@ -1,5 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
+import Link from 'next/link'
+import { ChevronLeft } from 'lucide-react'
 import { CharacterDetailHeader } from '@/components/marquee/characters/character-detail-header'
 import { AttributesSection } from '@/components/marquee/characters/attributes-section'
 import { RelationshipsSection } from '@/components/marquee/characters/relationships-section'
@@ -43,6 +45,13 @@ export default async function CharacterDetailPage({
 
   return (
     <div className="p-6 max-w-3xl space-y-8">
+      <Link
+        href={`/projects/${projectId}/characters`}
+        className="inline-flex items-center gap-1 text-xs text-marquee-gold hover:text-marquee-crimson transition-colors -mt-2 mb-0"
+      >
+        <ChevronLeft className="size-3" />
+        Characters
+      </Link>
       <CharacterDetailHeader character={character} projectId={projectId} />
 
       <AttributesSection

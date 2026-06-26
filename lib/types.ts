@@ -1,4 +1,5 @@
 export type ProjectType = 'film' | 'limited_series' | 'series'
+export type FeedbackCategory = 'bug' | 'design' | 'feature_idea' | 'other'
 export type CharacterRole = 'protagonist' | 'antagonist' | 'supporting' | 'minor'
 export type CharacterStatus = 'draft' | 'in_progress' | 'published'
 export type AttributeSource = 'manual' | 'brain_dump'
@@ -18,8 +19,21 @@ export interface Project {
   num_episodes: number | null
   episode_length_minutes: number | null
   logline: string | null
+  codex_content: string | null
+  codex_updated_at: string | null
   created_at: string
   updated_at: string
+}
+
+export interface Feedback {
+  id: string
+  user_id: string
+  project_id: string | null
+  page_path: string | null
+  category: FeedbackCategory
+  content: string
+  resolved: boolean
+  created_at: string
 }
 
 export interface Character {

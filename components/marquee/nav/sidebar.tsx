@@ -7,6 +7,7 @@ import { useTheme } from 'next-themes'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/utils'
+import { FeedbackDialog } from '@/components/marquee/feedback/feedback-dialog'
 
 interface SidebarProps {
   projectId: string
@@ -15,6 +16,7 @@ interface SidebarProps {
 
 const navItems = [
   { label: 'Overview', href: '', icon: LayoutDashboard },
+  { label: 'Codex', href: '/codex', icon: BookOpen },
   { label: 'Characters', href: '/characters', icon: Users },
   { label: 'Scenes', href: '/scenes', icon: Film },
   { label: 'Ideas', href: '/ideas', icon: Lightbulb },
@@ -77,8 +79,10 @@ export function Sidebar({ projectId, projectName }: SidebarProps) {
       </nav>
 
       {/* Footer */}
-      <div className="px-3 pb-4">
-        <Separator className="bg-sidebar-border mb-3" />
+      <div className="px-3 pb-4 space-y-2">
+        <Separator className="bg-sidebar-border" />
+        <FeedbackDialog projectId={projectId} />
+        <Separator className="bg-sidebar-border" />
         <div className="flex items-center justify-between">
           <Link
             href="/"
