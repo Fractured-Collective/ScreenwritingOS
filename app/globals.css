@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Typography */
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-playfair);
+  --font-mono: var(--font-courier);
+
+  /* Marquee brand tokens — available as bg-marquee-*, text-marquee-* */
+  --color-marquee-oxblood:    var(--marquee-oxblood);
+  --color-marquee-crimson:    var(--marquee-crimson);
+  --color-marquee-gold:       var(--marquee-gold);
+  --color-marquee-gold-bright:var(--marquee-gold-bright);
+  --color-marquee-charcoal:   var(--marquee-charcoal);
+  --color-marquee-cream:      var(--marquee-cream);
+  --color-marquee-ink:        var(--marquee-ink);
+
+  /* shadcn semantic tokens */
+  --color-background:              var(--background);
+  --color-foreground:              var(--foreground);
+  --color-card:                    var(--card);
+  --color-card-foreground:         var(--card-foreground);
+  --color-popover:                 var(--popover);
+  --color-popover-foreground:      var(--popover-foreground);
+  --color-primary:                 var(--primary);
+  --color-primary-foreground:      var(--primary-foreground);
+  --color-secondary:               var(--secondary);
+  --color-secondary-foreground:    var(--secondary-foreground);
+  --color-muted:                   var(--muted);
+  --color-muted-foreground:        var(--muted-foreground);
+  --color-accent:                  var(--accent);
+  --color-accent-foreground:       var(--accent-foreground);
+  --color-destructive:             var(--destructive);
+  --color-border:                  var(--border);
+  --color-input:                   var(--input);
+  --color-ring:                    var(--ring);
+  --color-sidebar:                 var(--sidebar);
+  --color-sidebar-foreground:      var(--sidebar-foreground);
+  --color-sidebar-primary:         var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent:          var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border:          var(--sidebar-border);
+  --color-sidebar-ring:            var(--sidebar-ring);
+
+  --radius-sm:  calc(var(--radius) * 0.6);
+  --radius-md:  calc(var(--radius) * 0.8);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/* ============================================================
+   Marquee brand color definitions
+   ============================================================ */
+:root {
+  --marquee-oxblood:    oklch(0.28 0.11 18);
+  --marquee-crimson:    oklch(0.41 0.16 20);
+  --marquee-gold:       oklch(0.73 0.11 78);
+  --marquee-gold-bright:oklch(0.84 0.09 82);
+  --marquee-charcoal:   oklch(0.14 0.006 30);
+  --marquee-cream:      oklch(0.94 0.02 80);
+  --marquee-ink:        oklch(0.18 0.008 30);
+}
+
+/* ============================================================
+   Light mode — warm parchment feel
+   ============================================================ */
+:root {
+  --background:            oklch(0.94 0.02 80);
+  --foreground:            oklch(0.18 0.008 30);
+  --card:                  oklch(0.98 0.01 80);
+  --card-foreground:       oklch(0.18 0.008 30);
+  --popover:               oklch(0.98 0.01 80);
+  --popover-foreground:    oklch(0.18 0.008 30);
+  --primary:               oklch(0.41 0.16 20);
+  --primary-foreground:    oklch(0.94 0.02 80);
+  --secondary:             oklch(0.88 0.01 60);
+  --secondary-foreground:  oklch(0.18 0.008 30);
+  --muted:                 oklch(0.91 0.01 70);
+  --muted-foreground:      oklch(0.50 0.008 40);
+  --accent:                oklch(0.73 0.11 78);
+  --accent-foreground:     oklch(0.14 0.006 30);
+  --destructive:           oklch(0.58 0.22 27);
+  --border:                oklch(0 0 0 / 10%);
+  --input:                 oklch(0 0 0 / 8%);
+  --ring:                  oklch(0.73 0.11 78);
+  --radius:                0.375rem;
+  --sidebar:               oklch(0.22 0.008 30);
+  --sidebar-foreground:    oklch(0.94 0.02 80);
+  --sidebar-primary:       oklch(0.41 0.16 20);
+  --sidebar-primary-foreground: oklch(0.94 0.02 80);
+  --sidebar-accent:        oklch(1 0 0 / 8%);
+  --sidebar-accent-foreground: oklch(0.73 0.11 78);
+  --sidebar-border:        oklch(1 0 0 / 10%);
+  --sidebar-ring:          oklch(0.73 0.11 78);
+}
+
+/* ============================================================
+   Dark mode — darkened movie palace
+   ============================================================ */
+.dark {
+  --background:            oklch(0.14 0.006 30);
+  --foreground:            oklch(0.94 0.02 80);
+  --card:                  oklch(0.17 0.006 30);
+  --card-foreground:       oklch(0.94 0.02 80);
+  --popover:               oklch(0.17 0.006 30);
+  --popover-foreground:    oklch(0.94 0.02 80);
+  --primary:               oklch(0.41 0.16 20);
+  --primary-foreground:    oklch(0.94 0.02 80);
+  --secondary:             oklch(0.21 0.008 30);
+  --secondary-foreground:  oklch(0.94 0.02 80);
+  --muted:                 oklch(0.21 0.008 30);
+  --muted-foreground:      oklch(0.60 0.008 40);
+  --accent:                oklch(0.73 0.11 78);
+  --accent-foreground:     oklch(0.14 0.006 30);
+  --destructive:           oklch(0.65 0.22 27);
+  --border:                oklch(1 0 0 / 8%);
+  --input:                 oklch(1 0 0 / 10%);
+  --ring:                  oklch(0.73 0.11 78);
+  --sidebar:               oklch(0.11 0.005 30);
+  --sidebar-foreground:    oklch(0.94 0.02 80);
+  --sidebar-primary:       oklch(0.41 0.16 20);
+  --sidebar-primary-foreground: oklch(0.94 0.02 80);
+  --sidebar-accent:        oklch(1 0 0 / 5%);
+  --sidebar-accent-foreground: oklch(0.73 0.11 78);
+  --sidebar-border:        oklch(1 0 0 / 8%);
+  --sidebar-ring:          oklch(0.73 0.11 78);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
